@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Goodbye, A Lot of Memories ♡</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg,#ffe7ef,#f9c5d9,#fff0f5);
+    color: #81445f;
+    overflow-x: hidden;
+}
+
+#decorations {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.floating {
+    position: absolute;
+    bottom: -50px;
+    animation: floatUp linear infinite;
+    opacity: .7;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0) rotate(0); opacity: 0; }
+    15% { opacity: .8; }
+    100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+
+/* WELCOME */
+
+#welcome {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    background: linear-gradient(135deg,#ffe3ed,#f5b9d0,#fff0f5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+    transition: opacity 1s, transform 1s;
+}
+
+#welcome.hide {
+    opacity: 0;
+    transform: perspective(1000px) rotateY(-25deg) scale(.8);
+    pointer-events: none;
+}
+
+.welcome-content {
+    max-width: 440px;
+    animation: welcomeIn 1.4s ease;
+}
+
+@keyframes welcomeIn {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.welcome-flower {
+    font-size: 55px;
+    animation: sway 3s ease-in-out infinite;
+}
+
+@keyframes sway {
+    0%,100% { transform: rotate(-8deg); }
+    50% { transform: rotate(8deg); }
+}
+
+.welcome-content h1 {
+    color: #b04e7b;
+    font-size: 32px;
+    line-height: 1.4;
+    margin: 20px 0;
+}
+
+.welcome-content p {
+    line-height: 1.9;
+    margin-bottom: 25px;
+}
+
+button {
+    border: none;
+    border-radius: 30px;
+    background: #d66b98;
+    color: white;
+    padding: 13px 25px;
+    font-size: 14px;
+    cursor: pointer;
+    font-family: Georgia,serif;
+    box-shadow: 0 5px 15px #d66b9840;
+    transition: .3s;
+}
+
+button:hover {
+    background: #b84f7d;
+    transform: translateY(-3px);
+}
+
+/* MAIN */
+
+#main {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: none;
+    padding: 25px 12px 35px;
+    text-align: center;
+}
+
+.main-title {
+    color: #ad5078;
+    font-size: 23px;
+    margin: 10px 0 25px;
+    animation: fadeDown 1s;
+}
+
+@keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* BOOK */
+
+.book-wrap {
+    width: min(900px,100%);
+    margin: auto;
+    perspective: 1800px;
+}
+
+.book {
+    display: flex;
+    width: 100%;
+    min-height: 530px;
+    position: relative;
+    border-radius: 12px;
+    background: #fffafc;
+    box-shadow: 0 18px 45px #9e587b35;
+    border: 5px solid #f3c0d3;
+}
+
+.book.turn-next {
+    animation: flipNext .55s ease;
+}
+
+.book.turn-prev {
+    animation: flipPrev .55s ease;
+}
+
+@keyframes flipNext {
+    0% { transform: perspective(1200px) rotateY(0); opacity: 1; }
+    45% { transform: perspective(1200px) rotateY(-12deg) scale(.97); opacity: .5; }
+    100% { transform: perspective(1200px) rotateY(0); opacity: 1; }
+}
+
+@keyframes flipPrev {
+    0% { transform: perspective(1200px) rotateY(0); opacity: 1; }
+    45% { transform: perspective(1200px) rotateY(12deg) scale(.97); opacity: .5; }
+    100% { transform: perspective(1200px) rotateY(0); opacity: 1; }
+}
+
+.page {
+    flex: 1;
+    min-width: 0;
+    min-height: 520px;
+    padding: 26px 24px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: left;
+    background: #fffafc;
+    position: relative;
+    overflow: hidden;
+}
+
+.page:first-child:not(:last-child) {
+    border-right: 1px solid #f0d5df;
+}
+
+.page-content {
+    animation: pageAppear .8s ease both;
+}
+
+@keyframes pageAppear {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.page h2 {
+    font-size: 22px;
+    color: #bd5d89;
+    margin-bottom: 15px;
+    line-height: 1.4;
+}
+
+.page p {
+    font-size: 14px;
+    line-height: 1.85;
+    white-space: pre-line;
+}
+
+/* PHOTOS */
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.photo-grid.single {
+    grid-template-columns: 1fr;
+}
+
+.photo-card {
+    background: white;
+    padding: 7px 7px 18px;
+    border-radius: 5px;
+    box-shadow: 0 4px 12px #b36d8730;
+    transform: rotate(-2deg);
+    transition: transform .35s;
+    animation: photoIn .8s ease both;
+}
+
+.photo-card:nth-child(even) {
+    transform: rotate(2deg);
+    animation-delay: .15s;
+}
+
+.photo-card:hover {
+    transform: rotate(0) scale(1.04);
+    z-index: 2;
+}
+
+@keyframes photoIn {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; }
+}
+
+.photo-card img {
+    display: block;
+    width: 100%;
+    height: 125px;
+    object-fit: cover;
+    border-radius: 3px;
+}
+
+.single .photo-card img {
+    height: 210px;
+}
+
+.photo-card small {
+    display: block;
+    text-align: center;
+    margin-top: 8px;
+    color: #ba7592;
+    font-style: italic;
+}
+
+/* QUOTES */
+
+.memory-quote {
+    margin-top: 22px;
+    padding: 15px 5px 5px;
+    text-align: center;
+    border-top: 1px dashed #e5b3c8;
+    color: #ad6c88;
+}
+
+.memory-quote .flowers {
+    font-size: 22px;
+    margin-bottom: 7px;
+}
+
+.memory-quote p {
+    font-size: 12px;
+    line-height: 1.7;
+    font-style: italic;
+}
+
+.memory-quote small {
+    display: block;
+    font-size: 10px;
+    margin-top: 8px;
+}
+
+/* COVER */
+
+.cover {
+    background: linear-gradient(145deg,#f8c5d9,#fff0f5,#f5c5d9);
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.cover h1 {
+    font-size: clamp(26px,5vw,43px);
+    line-height: 1.45;
+    color: #a74673;
+    margin: 20px 0;
+}
+
+.cover .big-flower {
+    font-size: 50px;
+    animation: sway 3s infinite;
+}
+
+.cover p {
+    text-align: center;
+}
+
+.cover .memory-quote {
+    width: 90%;
+    border-bottom: 1px dashed #e5b3c8;
+    padding-bottom: 15px;
+}
+
+.back-cover {
+    background: linear-gradient(145deg,#f8c5d9,#fff0f5);
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.back-cover h1 {
+    font-size: 29px;
+    line-height: 1.5;
+    color: #a74673;
+    margin: 20px 0;
+}
+
+.back-cover p {
+    text-align: center;
+    line-height: 2;
+}
+
+.page-number {
+    font-size: 11px;
+    text-align: center;
+    color: #c88ca7;
+    margin-top: 12px;
+}
+
+/* NAVIGATION */
+
+.navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 24px;
+}
+
+#counter {
+    font-size: 12px;
+    color: #a75d7d;
+    min-width: 90px;
+}
+
+#musicNote {
+    font-size: 12px;
+    margin-top: 18px;
+    color: #a75d7d;
+}
+
+/* MOBILE */
+
+@media(max-width:600px) {
+    #main { padding: 17px 8px 30px; }
+    .main-title { font-size: 19px; }
+    .book { min-height: 510px; }
+
+    .page {
+        padding: 19px 10px 15px;
+        min-height: 505px;
+    }
+
+    .page h2 { font-size: 17px; }
+
+    .page p {
+        font-size: 11px;
+        line-height: 1.8;
+    }
+
+    .photo-grid {
+        gap: 6px;
+        margin-top: 15px;
+    }
+
+    .photo-card { padding: 5px 5px 12px; }
+    .photo-card img { height: 95px; }
+    .single .photo-card img { height: 175px; }
+
+    .memory-quote { margin-top: 15px; }
+    .memory-quote p { font-size: 10px; }
+
+    .cover h1 { font-size: 25px; }
+    .back-cover h1 { font-size: 23px; }
+
+    .navigation { gap: 8px; }
+
+    .navigation button {
+        padding: 11px 15px;
+        font-size: 12px;
+    }
+
+    #counter { min-width: 75px; }
+}
+
+@media(max-width:360px) {
+    .page { padding: 15px 7px; }
+    .page p { font-size: 10px; }
+    .photo-card img { height: 78px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="decorations"></div>
+
+<!-- WELCOME -->
+
+<div id="welcome">
+    <div class="welcome-content">
+        <div class="welcome-flower">🌷 ✨ 🌷</div>
+
+        <h1>Welcome to Our Little Memories</h1>
+
+        <p>
+            A little book filled with stories,
+            laughter, and memories that
+            will always be remembered.
+
+            Especially for Ayuk Sinta ♡
+        </p>
+
+        <button onclick="enterBook()">Open My Book ♡</button>
+    </div>
+</div>
+
+<!-- MUSIC -->
+
+<audio id="backgroundMusic" loop>
+    <source src="Olivia Rodrigo - honeybee.mp3" type="audio/mpeg">
+</audio>
+
+<!-- MAIN -->
+
+<div id="main">
+
+    <h2 class="main-title">
+        A Little Goodbye, A Lot of Memories ♡
+    </h2>
+
+    <div class="book-wrap">
+        <div class="book" id="book"></div>
+    </div>
+
+    <div class="navigation">
+        <button id="prevBtn" onclick="changePage(-1)">← Previous</button>
+        <span id="counter">Cover</span>
+        <button id="nextBtn" onclick="changePage(1)">Next →</button>
+    </div>
+
+    <p id="musicNote">
+        ♫ A little music for our little memories ♡
+    </p>
+
+</div>
+
+<script>
+
+/* FLOATING FLOWERS AND HEARTS */
+
+const decorationBox = document.getElementById("decorations");
+
+const decorations = ["🌸","♡","🌷","✨","💗","🌼"];
+
+function createDecoration() {
+    const item = document.createElement("span");
+
+    item.className = "floating";
+    item.textContent =
+        decorations[Math.floor(Math.random()*decorations.length)];
+
+    item.style.left = Math.random()*100 + "%";
+    item.style.fontSize = (12+Math.random()*17)+"px";
+    item.style.animationDuration = (8+Math.random()*10)+"s";
+
+    decorationBox.appendChild(item);
+
+    setTimeout(() => item.remove(),19000);
+}
+
+setInterval(createDecoration,700);
+
+
+/* PAGE CONTENT */
+
+const pages = [
+
+{
+cover:true,
+title:"A Little Goodbye,\nA Lot of Memories",
+subtitle:"For Ayuk Sinta ♡",
+flower:"🌷 ✨ 🌷",
+quote:"Some people leave memories that time can never erase."
+},
+
+{
+number:"01",
+title:"Our Little Memories ♡",
+text:`Hai Ayuk Sinta!
+
+Nggak terasa ya, waktu berjalan begitu cepat.
+Awalnya kita cuma menjalani hari-hari seperti biasa,
+sampai akhirnya tercipta banyak cerita dan kenangan
+yang mungkin sederhana, tapi punya arti tersendiri.
+
+Terima kasih sudah menjadi bagian
+dari cerita kecil kami selama ini.
+
+Mungkin nanti kita akan sibuk dengan
+urusan masing-masing, tapi semoga
+kenangan ini tetap bisa kita ingat.`,
+photos:["foto1.jpg.jpeg","foto2.jpg.jpeg"],
+quote:"The little moments become the biggest memories.",
+flower:"🌸 ♡ 🌸"
+},
+
+{
+number:"02",
+title:"Thank You, Ayuk!",
+text:`Terima kasih untuk semua cerita,
+tawa, obrolan, dan waktu yang sudah
+Ayuk bagikan bersama kami.
+
+Terima kasih juga karena sudah
+membuat hari-hari terasa lebih berwarna.
+
+Mungkin ada banyak hal sederhana
+yang pernah kita lakukan bersama,
+tetapi justru hal-hal seperti itulah
+yang akan selalu dirindukan.
+
+Pokoknya, terima kasih untuk semuanya!`,
+photos:["foto3.jpg.jpeg"],
+quote:"A simple moment can become a beautiful memory.",
+flower:"🌷 ✨ 🌷"
+},
+
+{
+number:"03",
+title:"The Funny Little Things",
+text:`Selain kenangan yang menyenangkan,
+pasti ada juga kejadian lucu yang
+kalau diingat sekarang bikin senyum sendiri.
+
+Mulai dari obrolan random,
+candaan yang nggak jelas,
+sampai hal-hal kecil yang terjadi
+tanpa direncanakan.
+
+Mungkin waktu itu terasa biasa saja,
+tetapi suatu saat nanti,
+cerita-cerita kecil ini akan jadi
+hal yang paling kita rindukan.`,
+photos:["foto4.jpg.jpeg"],
+quote:"The best memories are often made from silly little things.",
+flower:"🌼 ♡ 🌼"
+},
+
+{
+number:"04",
+title:"A Chapter to Remember",
+text:`Setiap pertemuan pasti punya cerita,
+dan setiap cerita punya waktunya sendiri.
+
+Walaupun nantinya perjalanan kita
+akan berlanjut ke arah yang berbeda,
+semoga semua pengalaman selama ini
+tetap menjadi bagian indah yang
+bisa kita kenang bersama.
+
+Tidak semua pertemuan harus berlangsung
+selamanya untuk menjadi berarti.
+
+Karena pernah bertemu dan berbagi cerita
+saja sudah menjadi sesuatu yang berharga.`,
+photos:["foto5.jpg.jpeg"],
+quote:"Every ending is just another page in our story.",
+flower:"🌸 🌷 🌸"
+},
+
+{
+number:"05",
+title:"A Little Wish for You",
+text:`Semoga Ayuk Sinta selalu semangat
+setiap hari, ceria, dan menikmati
+hari-harinya.
+
+Jangan lupain kami ya, Yuk.
+
+Semoga selalu diberikan kesehatan,
+kelancaran dalam setiap urusan,
+dan kebahagiaan di mana pun berada.
+
+Biar suatu saat nanti kita masih bisa
+kumpul-kumpul lagi kalau ada waktu.
+
+Semoga kita bisa bertemu di lain waktu.
+Jangan sampai asing ya, Yuk! ♡`,
+photos:["foto6.jpg.jpeg"],
+quote:"May life always bring you beautiful things.",
+flower:"🌷 💗 🌷"
+},
+
+{
+number:"06",
+title:"Until We Meet Again",
+text:`Akhirnya, sampai juga di halaman terakhir.
+
+Terima kasih sudah menjadi bagian
+dari perjalanan dan cerita ini.
+
+Mungkin buku kecil ini tidak bisa
+menceritakan semuanya,
+tetapi setidaknya ada sedikit kenangan
+yang bisa disimpan di dalamnya.
+
+Jaga diri baik-baik ya, Ayuk Sinta.
+
+Sampai bertemu lagi di cerita berikutnya.
+See you again! ♡`,
+photos:["foto7.jpg.jpeg"],
+quote:"Goodbyes are not the end of every beautiful story.",
+flower:"🌷 ✨ 🌷"
+},
+
+{
+back:true,
+title:"The End of This Book,\nNot the End of Our Memories ♡",
+text:`Thank you for being part
+of our little story.
+
+With love and memories,
+from us ♡
+
+Love You, Yuk Sinta! ❤️
+
+Don't forget us, okay? ♡`,
+flower:"🌷 💗 🌷",
+quote:"A memory to keep forever."
+}
+
+];
+
+
+/* CREATE PAGE */
+
+function createPage(content) {
+
+    const page = document.createElement("div");
+    page.className = "page";
+
+    if(content.cover || content.back) {
+
+        page.classList.add(content.cover ? "cover" : "back-cover");
+
+        page.innerHTML = `
+            <div class="big-flower">${content.flower}</div>
+
+            <h1>${content.title.replace(/\n/g,"<br>")}</h1>
+
+            <p>${content.subtitle || content.text.replace(/\n/g,"<br>")}</p>
+
+            <div class="memory-quote">
+                <div class="flowers">🌷 ✨ 🌷</div>
+                <p>"${content.quote}"</p>
+                <small>♡ A memory to keep forever ♡</small>
+            </div>
+        `;
+
+    } else {
+
+        const photos = content.photos.map((photo) => `
+            <div class="photo-card">
+                <img src="${photo}" alt="Kenangan"
+                     onerror="this.alt='Foto tidak ditemukan'; this.style.background='#f7d9e5';">
+                <small>♡ Our memory ♡</small>
+            </div>
+        `).join("");
+
+        page.innerHTML = `
+            <div class="page-content">
+
+                <h2>${content.title}</h2>
+
+                <p>${content.text}</p>
+
+                <div class="photo-grid ${content.photos.length===1?'single':''}">
+                    ${photos}
+                </div>
+
+            </div>
+
+            <div>
+                <div class="memory-quote">
+                    <div class="flowers">${content.flower}</div>
+                    <p>"${content.quote}"</p>
+                    <small>♡ A little memory from us ♡</small>
+                </div>
+
+                <div class="page-number">— ${content.number} —</div>
+            </div>
+        `;
+    }
+
+    return page;
+}
+
+
+/* SHOW BOOK SPREAD */
+
+let currentSpread = 0;
+let isAnimating = false;
+
+const book = document.getElementById("book");
+
+function showSpread() {
+
+    book.innerHTML = "";
+
+    if(currentSpread === 0) {
+
+        book.appendChild(createPage(pages[0]));
+
+    } else if(currentSpread === 4) {
+
+        book.appendChild(createPage(pages[7]));
+
+    } else {
+
+        const firstPage = currentSpread * 2 - 1;
+
+        book.appendChild(createPage(pages[firstPage]));
+        book.appendChild(createPage(pages[firstPage+1]));
+    }
+
+    const labels = [
+        "Cover",
+        "Page 1–2",
+        "Page 3–4",
+        "Page 5–6",
+        "Back Cover"
+    ];
+
+    document.getElementById("counter").textContent =
+        labels[currentSpread];
+
+    document.getElementById("prevBtn").disabled =
+        currentSpread===0;
+
+    document.getElementById("nextBtn").disabled =
+        currentSpread===4;
+
+    document.getElementById("prevBtn").style.opacity =
+        currentSpread===0 ? ".4" : "1";
+
+    document.getElementById("nextBtn").style.opacity =
+        currentSpread===4 ? ".4" : "1";
+}
+
+
+/* PAGE ANIMATION */
+
+function changePage(direction) {
+
+    if(isAnimating) return;
+
+    const next = currentSpread+direction;
+
+    if(next<0 || next>4) return;
+
+    isAnimating = true;
+
+    book.classList.remove("turn-next","turn-prev");
+
+    void book.offsetWidth;
+
+    book.classList.add(
+        direction===1 ? "turn-next" : "turn-prev"
+    );
+
+    setTimeout(() => {
+
+        currentSpread=next;
+        showSpread();
+
+        book.classList.remove("turn-next","turn-prev");
+
+        isAnimating=false;
+
+    },450);
+}
+
+
+/* ENTER BOOK */
+
+function enterBook() {
+
+    const welcome = document.getElementById("welcome");
+    const main = document.getElementById("main");
+
+    welcome.classList.add("hide");
+
+    main.style.display="block";
+
+    showSpread();
+
+    const music = document.getElementById("backgroundMusic");
+
+    music.volume=.45;
+
+    music.play().then(() => {
+        document.getElementById("musicNote").textContent =
+            "♫ Now playing: Honey Bee ♡";
+    }).catch(() => {
+        document.getElementById("musicNote").textContent =
+            "♫ Musik belum bisa diputar. Periksa file musik ♡";
+    });
+
+    setTimeout(() => {
+        welcome.style.display="none";
+    },1100);
+}
+
+
+/* KEYBOARD NAVIGATION */
+
+document.addEventListener("keydown",e => {
+
+    if(document.getElementById("main").style.display!=="block") return;
+
+    if(e.key==="ArrowRight") changePage(1);
+    if(e.key==="ArrowLeft") changePage(-1);
+
+});
+
+</script>
+
+</body>
+</html>

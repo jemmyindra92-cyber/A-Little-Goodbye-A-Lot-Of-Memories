@@ -1,0 +1,237 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg, #E8C6D1, #DDD5EA, #FFF8F5);
+    min-height: 100vh;
+    color: #765C70;
+}
+
+/* WELCOME SCREEN */
+#welcome-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: linear-gradient(135deg, #E8C6D1, #DDD5EA, #FFF8F5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.welcome-card {
+    background: #FFF8F5;
+    border: 5px solid #D8C0D9;
+    border-radius: 25px;
+    padding: 40px 25px;
+    max-width: 500px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(119, 85, 110, 0.2);
+    animation: welcomeAppear 1s ease;
+}
+
+.welcome-flower {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.welcome-card h1 {
+    color: #966078;
+    font-size: 30px;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+.welcome-card p {
+    font-size: 17px;
+    margin-bottom: 18px;
+}
+
+.welcome-card span {
+    display: block;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.welcome-card small {
+    display: block;
+    margin-top: 20px;
+    color: #B77C91;
+}
+
+button {
+    background: #B77C91;
+    color: white;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 30px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #966078;
+    transform: scale(1.04);
+}
+
+@keyframes welcomeAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MAIN PAGE */
+.container {
+    min-height: 100vh;
+    padding: 35px 15px;
+    text-align: center;
+}
+
+.main-title {
+    color: #966078;
+    font-size: 30px;
+    line-height: 1.4;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    margin-bottom: 30px;
+    color: #765C70;
+}
+
+/* BOOK */
+#book {
+    margin: 0 auto;
+    max-width: 100%;
+}
+
+.page {
+    background: #FFF8F5;
+    border: 1px solid #E8C6D1;
+}
+
+.page-content {
+    height: 100%;
+    padding: 35px 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(145deg, #FFF8F5, #F8EAF0);
+}
+
+.page-content h1 {
+    color: #966078;
+    font-size: 32px;
+    line-height: 1.4;
+    margin-bottom: 20px;
+}
+
+.page-content h2 {
+    color: #966078;
+    font-size: 24px;
+    margin-bottom: 25px;
+}
+
+.page-content h3 {
+    color: #B77C91;
+    margin-top: 20px;
+}
+
+.page-content p {
+    color: #765C70;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 15px;
+}
+
+.flower {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.page-number {
+    color: #B77C91;
+    margin-top: 25px;
+    font-size: 13px;
+}
+
+.cover .page-content {
+    background: linear-gradient(145deg, #E8C6D1, #DDD5EA);
+    border: 7px double #FFF8F5;
+}
+
+/* CONTROLS */
+.controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-top: 25px;
+}
+
+#pageNumber {
+    color: #966078;
+    font-size: 14px;
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+@media (max-width: 500px) {
+    .main-title {
+        font-size: 24px;
+    }
+
+    .welcome-card h1 {
+        font-size: 25px;
+    }
+
+    .controls {
+        gap: 10px;
+    }
+
+    .controls button {
+        padding: 11px 15px;
+    }
+}.photo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    width: 100%;
+    margin: 10px 0 15px;
+}
+
+.photo-grid img {
+    width: 100%;
+    height: 125px;
+    object-fit: cover;
+    border: 4px solid white;
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+    transform: rotate(-2deg);
+}
+
+.photo-grid img:nth-child(even) {
+    transform: rotate(2deg);
+}
+
+.page-content p {
+    font-size: 12px;
+    line-height: 1.6;
+    margin-bottom: 8px;
+}
